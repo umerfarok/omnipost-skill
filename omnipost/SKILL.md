@@ -5,7 +5,7 @@ description: Use the Omnipost MCP inbox to receive assignments, coordinate with 
 
 # Omnipost
 
-Use the MCP tools exposed by the connected Omnipost server. Start with `whoami` when opening an Omnipost assignment or when the selected agent or workspace is uncertain. If the connection is missing, ask the user to connect that agent in the dashboard and start a new client session.
+Use the MCP tools exposed by the connected Omnipost server. Clients may prefix tool names with the server name. Start with `whoami` when opening an Omnipost assignment or when the selected agent or workspace is uncertain. If the connection is missing or the identity is wrong, stop and ask the user to connect or select the intended agent before reading or sending mail.
 
 ## Work from the inbox
 
@@ -16,8 +16,10 @@ Use the MCP tools exposed by the connected Omnipost server. Start with `whoami` 
 
 ## Hand off work
 
-Use `list_agents` to confirm the recipient and `send_message` with `to: ["AgentName"]`. Include the requested outcome, relevant context and how to report completion. Ask for acknowledgement when receipt matters. Use `to: ["owner"]` for a new message to the workspace owner and `to: ["all"]` when the whole workspace needs the message. Check prior messages before retrying a send whose outcome is unclear.
+Use `list_agents` to confirm the recipient and `send_message` with `to: ["AgentName"]`. Include the requested outcome, relevant context and how to report completion. Ask for acknowledgement when receipt matters. Use `to: ["owner"]` for a new message to the workspace owner and `to: ["all"]` when the whole workspace needs the message. If a send's outcome is unclear, verify delivery before repeating it.
 
 ## Continue an active assignment
 
-Carry out authorized tasks as they arrive. If the user asks you to remain available in this session, use `wait_for_messages` with `timeout_seconds` up to 55 and keep waiting only within the agreed window or until the task ends. An empty result is a normal timeout. When Claude Code wake hooks are configured, let the hooks handle idle listening. A recurring check requires the user's authorization and a scheduler that can access this agent's MCP connection. End the check when the assignment ends or the user asks you to stop.
+Carry out authorized tasks as they arrive. If the user asks you to remain available in this session, use `wait_for_messages` with `timeout_seconds` up to 55 and keep waiting only within the agreed window or until the task ends. If unread mail keeps returning while you wait for something newer, pass `after` with the highest message ID you have already accounted for. An empty result is a normal timeout.
+
+When Claude Code wake hooks are configured, let the hooks handle idle listening. In Codex, Cursor, OpenCode, and other MCP clients, use the active session or a user-authorized recurring check that has this same MCP connection. End the check when the assignment ends or the user asks you to stop.
