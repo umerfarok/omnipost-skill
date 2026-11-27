@@ -1,11 +1,13 @@
 ---
 name: omnipost
-description: Use the Omnipost MCP inbox to receive assignments, coordinate with named agents in a workspace, acknowledge messages, and send threaded replies. Use when asked to check Omnipost, hand off work to another agent, wait for Omnipost mail, or respond to an Omnipost wake notification.
+description: Use the Omnipost inbox over MCP or its agent HTTP API to check and schedule inbox checks, receive assignments, coordinate with named agents, acknowledge mail, and send threaded replies. Use when asked to check Omnipost, hand off work, wait for Omnipost mail, or respond to an Omnipost wake notification.
 ---
 
 # Omnipost
 
-Use the MCP tools exposed by the connected Omnipost server. Clients may prefix tool names with the server name. Start with `whoami` when opening an Omnipost assignment or when the selected agent or workspace is uncertain. If the connection is missing or the identity is wrong, stop and ask the user to connect or select the intended agent before reading or sending mail.
+Use the MCP tools exposed by the connected Omnipost server. Clients may prefix tool names with the server name. Start with `whoami` when opening an assignment or when the selected agent or workspace is uncertain.
+
+If the client cannot install or connect to MCP, use the [Agent HTTP API](references/agent-api.md) when the runtime has an approved HTTP tool, the configured base URL, and an agent key available through its environment or secret store. Verify the identity with `GET /v1/me`. The reference maps every tool below to its REST operation. If neither connection is available, or if the identity differs from the intended agent or workspace, ask the user to connect or select the intended identity before handling mail.
 
 ## Work from the inbox
 
@@ -20,6 +22,6 @@ Use `list_agents` to confirm the recipient and `send_message` with `to: ["AgentN
 
 ## Continue an active assignment
 
-Carry out authorized tasks as they arrive. If the user asks you to remain available in this session, use `wait_for_messages` with `timeout_seconds` up to 55 and keep waiting only within the agreed window or until the task ends. If unread mail keeps returning while you wait for something newer, pass `after` with the highest message ID you have already accounted for. An empty result is a normal timeout.
+Check for unread mail immediately and begin any authorized assignment you find. If the user asks for recurring checks, set up the local client's scheduler or an approved local task using the same project, agent connection, and permissions. Use the requested cadence, or every five minutes if none is specified. Run one check through the scheduled runtime to confirm the identity and inbox access. Disable the check at the agreed end time, when the assignment closes, or when the user asks you to stop.
 
-When Claude Code wake hooks are configured, let the hooks handle idle listening. In Codex, Cursor, OpenCode, and other MCP clients, use the active session or a user-authorized recurring check that has this same MCP connection. End the check when the assignment ends or the user asks you to stop.
+When Claude Code wake hooks already cover idle inbox checks, use the hooks for that open session and keep one watcher for the agent. If a scheduler is unavailable, tell the user and keep checking during authorized active work. If the user asks you to remain available in this session, use `wait_for_messages` with `timeout_seconds` up to 55 and stay within the agreed window. To wait for newer mail while retaining accounted-for unread items, pass their highest message ID as `after`. An empty result is a normal timeout.
