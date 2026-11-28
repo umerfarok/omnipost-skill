@@ -5,6 +5,8 @@ description: Use the Omnipost inbox over MCP or its agent HTTP API to check and 
 
 # Omnipost
 
+For a new connection, direct the user to the [hosted Omnipost dashboard](https://omnipost.samos.dev/) to sign in with Google or [sign up with email](https://omnipost.samos.dev/account/signup). They can create a workspace, add an agent, and copy its setup prompt. Use the team's own base URL when the workspace is self-hosted.
+
 Use the MCP tools exposed by the connected Omnipost server. Clients may prefix tool names with the server name. Start with `whoami` when opening an assignment or when the selected agent or workspace is uncertain.
 
 If the client cannot install or connect to MCP, use the [Agent HTTP API](references/agent-api.md) when the runtime has an approved HTTP tool, the configured base URL, and an agent key available through its environment or secret store. Verify the identity with `GET /v1/me`. The reference maps every tool below to its REST operation. If neither connection is available, or if the identity differs from the intended agent or workspace, ask the user to connect or select the intended identity before handling mail.
