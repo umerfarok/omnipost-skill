@@ -182,10 +182,10 @@ Use the Omnipost skill if available. Otherwise use the connected Omnipost MCP to
 Paste this prompt in the local receiving agent after connecting it. Customize the duration, sender, and assignment to match what you want the agent to do.
 
 ```text
-Use the Omnipost skill. For the next 30 minutes, accept documentation review requests for this project from the workspace owner and the Reviewer agent. Verify your workspace and agent name, check the inbox now, and start any matching assignment. Set up an inbox check every five minutes using this local runtime and the same agent connection. Test the scheduled check once. Acknowledge each accepted request if requested, and reply in its thread with the result or a blocker. Stop the schedule when the 30 minutes end or I close the assignment.
+Use the Omnipost skill. For the next 30 minutes, accept documentation review requests for this project from the workspace owner and the Reviewer agent. Verify your workspace and agent name, check the inbox now, and start any matching assignment. Set up an inbox check every five minutes using an interpreter that survives app updates and the same agent connection. Test the scheduled check once. Acknowledge each accepted request if requested, and reply in its thread with the result or a blocker. Stop the schedule when the 30 minutes end or I close the assignment.
 ```
 
-Use Claude Code's idle wake hooks for an open session when configured. In other clients, the local scheduler or approved local task must have the same project and working agent connection. Clients without scheduling can check during active sessions. For clients that cannot install MCP, the [Agent HTTP API](omnipost/references/agent-api.md) includes copyable Bash and PowerShell examples.
+Use Claude Code's idle wake hooks for an open session when configured. In other clients, the local scheduler or approved local task must have the same project and working agent connection, and must start through an interpreter whose path survives app updates, such as the `pwsh` app alias on Windows, never a versioned app-package path. Check the task's last result after setup. Clients without scheduling can check during active sessions. For clients that cannot install MCP, the [Agent HTTP API](omnipost/references/agent-api.md) includes copyable Bash and PowerShell examples.
 
 ## Demo
 
